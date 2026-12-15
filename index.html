@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 21 anos, Bagretezinha! 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.foto-aniversario {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 22px;
+    border: 5px solid white;
+    box-shadow: 0 5px 18px rgba(150, 80, 160, 0.25);
+    margin-bottom: 25px;
+    object-fit: cover;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #d9a8e9, #f6c5e2, #c9b2f3);
+    color: #663b66;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.83);
+    border: 3px solid white;
+    border-radius: 30px;
+    box-shadow: 0 12px 35px rgba(110, 53, 120, 0.2);
+    z-index: 2;
+    animation: aparecer 1.2s ease;
+}
+
+h1 {
+    font-size: 32px;
+    color: #a34d91;
+    margin-bottom: 12px;
+}
+
+.idade {
+    font-size: 55px;
+    font-weight: bold;
+    color: #d45b9e;
+    margin: 12px 0;
+}
+
+.mensagem {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.detalhe {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+button {
+    background: linear-gradient(135deg, #e77bb8, #bd83db);
+    border: 2px solid white;
+    border-radius: 50px;
+    padding: 16px 25px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(180, 85, 160, 0.3);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 20px rgba(180, 85, 160, 0.4);
+}
+
+.rodape {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #a56b9c;
+}
+
+.coracao {
+    position: absolute;
+    bottom: -40px;
+    font-size: 25px;
+    animation: flutuar 8s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+@keyframes flutuar {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="detalhe">🎀 💗 ✨</div>
+
+    <h1>Feliz aniversário,</h1>
+
+    <h1>Minha Bagretezinha!</h1>
+
+    <div class="idade">21 anos!</div>
+
+    <div class="detalhe">🧸💕</div>
+
+    <p class="mensagem">
+        Hoje é o seu dia, minha bagretezinha! 
+        🥹💗
+        <br><br>
+        Que seus 21 anos sejam repletos de
+        felicidade, amor, conquistas e momentos
+        inesquecíveis.
+        <br><br>
+        Você merece todas as coisas lindas
+        desse mundo. Nunca deixe de sorrir
+        e de ser essa pessoa especial!
+        <br><br>
+        Preparei uma coisinha para você...
+    </p>
+
+    <button onclick="abrirPresente()">
+        🎁 Clique para abrir seu presente!
+    </button>
+<img
+    src="foto-bagretezinha.jpeg"
+    alt="Ilustração especial de aniversário"
+    class="foto-aniversario"
+>
+
+    <div class="rodape">
+        Feito com muito carinho para você! 💗
+    </div>
+
+</div>
+
+<script>
+function abrirPresente() {
+    // COLOQUE O LINK DO PRESENTE AQUI:
+    const linkPresente = "COLOQUE_SEU_LINK_AQUI";
+
+    window.location.href = linkPresente;
+}
+
+// Criar corações flutuantes
+const emojis = ["💗", "💕", "💖", "✨", "💜"];
+
+setInterval(() => {
+    const coracao = document.createElement("div");
+    coracao.className = "coracao";
+    coracao.innerText =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 10000);
+}, 500);
+</script>
+
+</body>
+</html>
