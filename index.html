@@ -5,6 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Para minha Bagretezinha 💗</title>
 
 <style>
@@ -39,7 +40,7 @@ body {
 }
 
 .cartao {
-    background: rgba(255,255,255,0.88);
+    background: rgba(255,255,255,0.9);
     border: 3px solid white;
     border-radius: 28px;
     padding: 35px 24px;
@@ -57,53 +58,94 @@ p {
     font-size: 16px;
 }
 
-/* ENVELOPE */
+.decoracao {
+    font-size: 26px;
+    margin: 15px;
+}
+
+/* =========================
+   ENVELOPE FLORAL
+========================= */
 
 .envelope {
     position: relative;
-    width: 230px;
-    height: 155px;
+    width: 300px;
+    max-width: 100%;
+    height: 190px;
     margin: 55px auto 35px;
-    background: #e99acb;
-    border-radius: 8px;
+    background: linear-gradient(
+        to bottom,
+        #fffdf9 0%,
+        #fffdf9 58%,
+        #f9e5ed 58%,
+        #f9e5ed 100%
+    );
+    border: 2px solid #e8d9dc;
+    border-radius: 3px;
     cursor: pointer;
     box-shadow: 0 8px 20px #9c579044;
+    overflow: hidden;
     transition: transform 0.3s;
 }
 
 .envelope:hover {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
 }
 
-.envelope::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-left: 115px solid transparent;
-    border-right: 115px solid transparent;
-    border-top: 95px solid #f4b5db;
-    z-index: 2;
-}
+/* Estampa floral */
 
 .envelope::after {
-    content: "💗";
+    content: "🌸 🌷 🌹 🌸 🌷 🌹 🌸";
     position: absolute;
-    top: 62px;
-    left: 91px;
-    font-size: 43px;
-    z-index: 3;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    letter-spacing: 2px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #fcebf1,
+            #fcebf1 8px,
+            #f8dce8 8px,
+            #f8dce8 16px
+        );
+    border-top: 2px solid #e8c6d2;
 }
+
+/* Faixa dourada */
 
 .envelope-base {
     position: absolute;
-    bottom: 0;
-    width: 0;
-    height: 0;
-    border-left: 115px solid #e58bc1;
-    border-right: 115px solid #d879b3;
-    border-top: 78px solid transparent;
-    z-index: 1;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    height: 37px;
+    background: linear-gradient(
+        to bottom,
+        #d9ae39,
+        #f9e28a,
+        #c99b28,
+        #f4d46b
+    );
+    z-index: 3;
+}
+
+/* Laço dourado */
+
+.envelope::before {
+    content: "🎀";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 54px;
+    z-index: 4;
+    filter: sepia(1) saturate(1.8);
 }
 
 .toque {
@@ -112,7 +154,9 @@ p {
     animation: pulsar 1.5s infinite;
 }
 
-/* CARTA */
+/* =========================
+   CARTA
+========================= */
 
 .carta {
     background: #fffafc;
@@ -121,7 +165,6 @@ p {
     border: 2px solid #f4c6e3;
     box-shadow: 0 5px 20px #b47eaa33;
     text-align: left;
-    position: relative;
 }
 
 .carta h2 {
@@ -143,12 +186,15 @@ p {
     margin-top: 25px;
 }
 
-/* POLAROID */
+/* =========================
+   FOTO POLAROID
+========================= */
 
 .polaroid {
     background: white;
     padding: 13px 13px 25px;
     width: 280px;
+    max-width: 100%;
     margin: 25px auto;
     transform: rotate(-3deg);
     box-shadow: 0 8px 22px #81577a44;
@@ -168,14 +214,15 @@ p {
 }
 
 .legenda {
-    font-family: 'Trebuchet MS', sans-serif;
     color: #b46b9f;
     font-size: 16px;
     margin-top: 15px;
     font-style: italic;
 }
 
-/* BOTÕES */
+/* =========================
+   BOTÕES
+========================= */
 
 button {
     border: none;
@@ -199,12 +246,9 @@ button:hover {
     background: #c4a4d9;
 }
 
-.decoracao {
-    font-size: 26px;
-    margin: 15px;
-}
-
-/* CORAÇÕES */
+/* =========================
+   CORAÇÕES ANIMADOS
+========================= */
 
 .coracao {
     position: fixed;
@@ -220,7 +264,11 @@ button:hover {
         transform: translateY(0) rotate(0);
         opacity: 0;
     }
-    20% { opacity: 0.8; }
+
+    20% {
+        opacity: 0.8;
+    }
+
     to {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
@@ -232,6 +280,7 @@ button:hover {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -239,7 +288,9 @@ button:hover {
 }
 
 @keyframes pulsar {
-    50% { opacity: 0.5; }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 </style>
@@ -247,18 +298,20 @@ button:hover {
 
 <body>
 
-<!-- TELA 1: ENVELOPE -->
+<!-- =========================
+     TELA 1: ENVELOPE
+========================= -->
 
 <section class="tela ativa" id="tela1">
 
     <div class="cartao">
 
-        <div class="decoracao">🎀 ✨ 💗</div>
+        <div class="decoracao">💗 🎀 💗</div>
 
         <h1>Uma cartinha para você!</h1>
 
         <p>
-            Minha bagretezinha, preparei
+            Amandinha, preparei
             uma coisinha especial...
         </p>
 
@@ -275,17 +328,19 @@ button:hover {
 </section>
 
 
-<!-- TELA 2: CARTA -->
+<!-- =========================
+     TELA 2: CARTA
+========================= -->
 
 <section class="tela" id="tela2">
 
     <div class="cartao">
 
-        <div class="decoracao">💗 🌷 💗</div>
+        <div class="decoracao">💌 🌷 💗</div>
 
         <div class="carta">
 
-            <h2>Para minha Bagretezinha ♡</h2>
+            <h2>Para minha Bagretezinha💗</h2>
 
             <p>
                 Hoje é um dia muito especial,
@@ -293,6 +348,7 @@ button:hover {
                 pessoinha incrível completa
                 seus tão esperados 21 anos!
             </p>
+
             <p>
                 Quero te desejar toda a felicidade
                 desse mundo. Que nunca faltem
@@ -319,8 +375,8 @@ button:hover {
             </p>
 
             <div class="assinatura">
-                Com muito carinho,
-                Duo do Sucesso! 💗
+                Com muito carinho,<br>
+                sua Duo do Sucesso! 💗
             </div>
 
         </div>
@@ -338,7 +394,9 @@ button:hover {
 </section>
 
 
-<!-- TELA 3: POLAROID -->
+<!-- =========================
+     TELA 3: POLAROID
+========================= -->
 
 <section class="tela" id="tela3">
 
@@ -386,7 +444,7 @@ button:hover {
 
 <script>
 
-// Navegação entre as telas
+// NAVEGAÇÃO ENTRE AS TELAS
 
 function mostrarTela(numero) {
 
@@ -416,17 +474,19 @@ function voltarCarta() {
     mostrarTela(2);
 }
 
+
 // LINK DO PRESENTE
 
 function abrirPresente() {
 
-    const linkPresente = "https://bonoxs.com/br/regalo#w7_oWNjfSAeeqGUAtcJTmw.EUCaR7VD7PcD-q6wDOlJ9N";
+    const linkPresente = "COLOQUE_SEU_LINK_AQUI";
 
     window.location.href = linkPresente;
 
 }
 
-// Corações flutuantes
+
+// CORAÇÕES FLUTUANTES
 
 const emojis = ["💗", "💕", "💖", "✨", "💜"];
 
