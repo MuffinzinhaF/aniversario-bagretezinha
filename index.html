@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Feliz 21 anos, Bagretezinha! 💗</title>
+<title>Para minha Bagretezinha 💗</title>
 
 <style>
 * {
@@ -12,107 +13,215 @@
     padding: 0;
     box-sizing: border-box;
 }
-.foto-aniversario {
-    width: 100%;
-    max-width: 320px;
-    height: auto;
-    border-radius: 22px;
-    border: 5px solid white;
-    box-shadow: 0 5px 18px rgba(150, 80, 160, 0.25);
-    margin-bottom: 25px;
-    object-fit: cover;
-}
 
 body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #d9a8e9, #f6c5e2, #c9b2f3);
-    color: #663b66;
     padding: 20px;
+    overflow-x: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #d9b3ed, #f9c9e5, #cbb8f4);
+    color: #75466e;
 }
 
-.card {
-    position: relative;
+.tela {
+    display: none;
     width: 100%;
-    max-width: 480px;
-    padding: 40px 25px;
+    max-width: 450px;
     text-align: center;
-    background: rgba(255,255,255,0.83);
+    animation: aparecer 0.7s ease;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+.cartao {
+    background: rgba(255,255,255,0.88);
     border: 3px solid white;
-    border-radius: 30px;
-    box-shadow: 0 12px 35px rgba(110, 53, 120, 0.2);
-    z-index: 2;
-    animation: aparecer 1.2s ease;
+    border-radius: 28px;
+    padding: 35px 24px;
+    box-shadow: 0 10px 35px #9d69a544;
 }
 
 h1 {
-    font-size: 32px;
-    color: #a34d91;
-    margin-bottom: 12px;
+    color: #bd65a4;
+    margin-bottom: 18px;
+    font-size: 29px;
 }
 
-.idade {
-    font-size: 55px;
-    font-weight: bold;
-    color: #d45b9e;
-    margin: 12px 0;
-}
-
-.mensagem {
-    font-size: 17px;
+p {
     line-height: 1.8;
-    margin: 20px 0;
-}
-
-.detalhe {
-    font-size: 35px;
-    margin: 15px 0;
-}
-
-button {
-    background: linear-gradient(135deg, #e77bb8, #bd83db);
-    border: 2px solid white;
-    border-radius: 50px;
-    padding: 16px 25px;
-    color: white;
     font-size: 16px;
-    font-weight: bold;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 155px;
+    margin: 55px auto 35px;
+    background: #e99acb;
+    border-radius: 8px;
     cursor: pointer;
-    box-shadow: 0 5px 15px rgba(180, 85, 160, 0.3);
-    transition: 0.3s;
+    box-shadow: 0 8px 20px #9c579044;
+    transition: transform 0.3s;
 }
 
-button:hover {
-    transform: scale(1.07);
-    box-shadow: 0 8px 20px rgba(180, 85, 160, 0.4);
+.envelope:hover {
+    transform: translateY(-8px);
 }
 
-.rodape {
-    margin-top: 25px;
-    font-size: 14px;
-    color: #a56b9c;
-}
-
-.coracao {
+.envelope::before {
+    content: "";
     position: absolute;
-    bottom: -40px;
-    font-size: 25px;
-    animation: flutuar 8s linear infinite;
-    opacity: 0.7;
+    top: 0;
+    left: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 95px solid #f4b5db;
+    z-index: 2;
+}
+
+.envelope::after {
+    content: "💗";
+    position: absolute;
+    top: 62px;
+    left: 91px;
+    font-size: 43px;
+    z-index: 3;
+}
+
+.envelope-base {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid #e58bc1;
+    border-right: 115px solid #d879b3;
+    border-top: 78px solid transparent;
     z-index: 1;
 }
 
+.toque {
+    color: #bd65a4;
+    font-size: 14px;
+    animation: pulsar 1.5s infinite;
+}
+
+/* CARTA */
+
+.carta {
+    background: #fffafc;
+    padding: 30px 24px;
+    border-radius: 12px;
+    border: 2px solid #f4c6e3;
+    box-shadow: 0 5px 20px #b47eaa33;
+    text-align: left;
+    position: relative;
+}
+
+.carta h2 {
+    text-align: center;
+    color: #c26ba8;
+    margin-bottom: 22px;
+}
+
+.carta p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.assinatura {
+    text-align: right;
+    color: #c26ba8;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* POLAROID */
+
+.polaroid {
+    background: white;
+    padding: 13px 13px 25px;
+    width: 280px;
+    margin: 25px auto;
+    transform: rotate(-3deg);
+    box-shadow: 0 8px 22px #81577a44;
+    transition: transform 0.4s;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.legenda {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #b46b9f;
+    font-size: 16px;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* BOTÕES */
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 23px;
+    margin: 10px 5px;
+    background: linear-gradient(135deg, #e98bc1, #b982d9);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 12px #b66da044;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.voltar {
+    background: #c4a4d9;
+}
+
+.decoracao {
+    font-size: 26px;
+    margin: 15px;
+}
+
+/* CORAÇÕES */
+
+.coracao {
+    position: fixed;
+    bottom: -30px;
+    animation: flutuar 8s linear infinite;
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: -1;
+}
+
 @keyframes flutuar {
-    0% {
-        transform: translateY(0) rotate(0deg);
+    from {
+        transform: translateY(0) rotate(0);
         opacity: 0;
     }
     20% { opacity: 0.8; }
-    100% {
+    to {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
@@ -121,80 +230,230 @@ button:hover {
 @keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
+
+@keyframes pulsar {
+    50% { opacity: 0.5; }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<!-- TELA 1: ENVELOPE -->
 
-    <div class="detalhe">💗 💗 💗</div>
+<section class="tela ativa" id="tela1">
 
-    <h1>Feliz aniversário,</h1>
+    <div class="cartao">
 
-    <h1>Minha Bagretezinha!</h1>
+        <div class="decoracao">🎀 ✨ 💗</div>
 
-    <div class="idade">21 anos!</div>
-<img
-    src="foto-bagretezinha.jpeg"
-    alt="Ilustração especial de aniversário"
-    class="foto-aniversario"
->
-    <p class="mensagem">
-        Hoje é o seu dia! 
-        Que seus 21 anos sejam repletos de
-        felicidade, amor, conquistas e momentos
-        inesquecíveis.
-        Você merece todas as coisas lindas
-        desse mundo. Nunca deixe de sorrir
-        e de ser essa pessoa especial!
-        Preparei uma coisinha para você...
-    </p>
+        <h1>Uma cartinha para você!</h1>
 
-    <button onclick="abrirPresente()">
-        🎁 Clique para abrir seu presente!
-    </button>
+        <p>
+            Minha bagretezinha, preparei
+            uma coisinha especial...
+        </p>
 
-    <div class="rodape">
-        Feito com muito carinho para você! 💗
+        <div class="envelope" onclick="abrirCarta()">
+            <div class="envelope-base"></div>
+        </div>
+
+        <p class="toque">
+            ♡ Clique no envelope para abrir ♡
+        </p>
+
     </div>
 
-</div>
+</section>
+
+
+<!-- TELA 2: CARTA -->
+
+<section class="tela" id="tela2">
+
+    <div class="cartao">
+
+        <div class="decoracao">💗 🌷 💗</div>
+
+        <div class="carta">
+
+            <h2>Para minha Bagretezinha ♡</h2>
+
+            <p>
+                Hoje é um dia muito especial,
+                afinal, é o dia em que uma
+                pessoinha incrível completa
+                seus tão esperados 21 anos!
+            </p>
+            <p>
+                Quero te desejar toda a felicidade
+                desse mundo. Que nunca faltem
+                motivos para sorrir, sonhos para
+                realizar e pessoas que te façam bem.
+            </p>
+
+            <p>
+                Espero que essa nova fase seja
+                cheia de momentos inesquecíveis,
+                conquistas e muito amor.
+            </p>
+
+            <p>
+                Nunca se esqueça do quanto você
+                é especial e merece coisas lindas.
+                Aproveite muito seu dia!
+            </p>
+
+            <p>
+                E claro... não poderia deixar
+                essa data passar sem preparar
+                uma surpresinha para você. 🥹
+            </p>
+
+            <div class="assinatura">
+                Com muito carinho,
+                Duo do Sucesso! 💗
+            </div>
+
+        </div>
+
+        <button class="voltar" onclick="voltarEnvelope()">
+            ← Voltar
+        </button>
+
+        <button onclick="abrirFoto()">
+            Próximo → 📸
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- TELA 3: POLAROID -->
+
+<section class="tela" id="tela3">
+
+    <div class="cartao">
+
+        <div class="decoracao">📸 💕 ✨</div>
+
+        <h1>Um registro especial!</h1>
+
+        <p>
+            Porque momentos especiais
+            merecem ser guardados... 💗
+        </p>
+
+        <div class="polaroid">
+
+            <img
+                src="foto-bagretezinha.jpeg"
+                alt="Ilustração especial das amigas"
+            >
+
+            <div class="legenda">
+                Minha bagretezinha ♡
+            </div>
+
+        </div>
+
+        <p>
+            E ainda tem mais uma coisinha
+            esperando por você...
+        </p>
+
+        <button class="voltar" onclick="voltarCarta()">
+            ← Voltar
+        </button>
+
+        <button onclick="abrirPresente()">
+            Abrir meu presente 🎁
+        </button>
+
+    </div>
+
+</section>
+
 
 <script>
-function abrirPresente() {
-    // COLOQUE O LINK DO PRESENTE AQUI:
-    const linkPresente = "COLOQUE_SEU_LINK_AQUI";
 
-    window.location.href = linkPresente;
+// Navegação entre as telas
+
+function mostrarTela(numero) {
+
+    document.querySelectorAll('.tela').forEach(tela => {
+        tela.classList.remove('ativa');
+    });
+
+    document.getElementById('tela' + numero)
+        .classList.add('ativa');
+
+    window.scrollTo(0, 0);
 }
 
-// Criar corações flutuantes
+function abrirCarta() {
+    mostrarTela(2);
+}
+
+function abrirFoto() {
+    mostrarTela(3);
+}
+
+function voltarEnvelope() {
+    mostrarTela(1);
+}
+
+function voltarCarta() {
+    mostrarTela(2);
+}
+
+// LINK DO PRESENTE
+
+function abrirPresente() {
+
+    const linkPresente = "https://bonoxs.com/br/regalo#w7_oWNjfSAeeqGUAtcJTmw.EUCaR7VD7PcD-q6wDOlJ9N";
+
+    window.location.href = linkPresente;
+
+}
+
+// Corações flutuantes
+
 const emojis = ["💗", "💕", "💖", "✨", "💜"];
 
 setInterval(() => {
+
     const coracao = document.createElement("div");
+
     coracao.className = "coracao";
+
     coracao.innerText =
         emojis[Math.floor(Math.random() * emojis.length)];
 
     coracao.style.left = Math.random() * 100 + "vw";
+
     coracao.style.animationDuration =
         (5 + Math.random() * 5) + "s";
+
+    coracao.style.fontSize =
+        (15 + Math.random() * 20) + "px";
 
     document.body.appendChild(coracao);
 
     setTimeout(() => coracao.remove(), 10000);
-}, 500);
+
+}, 600);
+
 </script>
 
 </body>
 </html>
-
